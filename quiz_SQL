@@ -4,7 +4,7 @@ B. To sort query results in ascending order by default
 C. To automatically encrypt sensitive column values
 D. To enforce referential integrity between two tables
 Ans: D. A foreign key ensures that values in the child table correspond to existing values in the referenced parent table's primary or unique key
-Note. foreign key constraint (外鍵約束)：數據庫中一種用於確保數據表之間引用完整性的約束條件，通常用於兩個關聯表中的數據。
+Note. foreign key constraint（外鍵約束）：數據庫中一種用於確保數據表之間引用完整性的約束條件，通常用於兩個關聯表中的數據。
 
 2. Which normal form is satisfied when a table is in Second Normal Form (2NF) and contains no transitive dependencies?
 A. Second Normal Form (2NF)
@@ -14,4 +14,4 @@ D. Boyce-Codd Normal Form (BCNF)
 Ans: B/ 3NF requires 2NF plus the elimination of transitive dependencies, meaning non-key attributes depend solely on the primary key
 Note.
 - 資料庫正規化（Normalization）：將龐大且雜亂的資料表拆解乾淨，減少重複資料，並避免新增、修改、刪除時的異常（Anomaly）。1NF、2NF、3NF是由淺入深的階層，後一層必須先符合前一層。
-- First Normal Form
+- First Normal Form（第一正規化）：每一格只能放一個不可再分的單一值（Atomic Value），不能塞陣列、逗號分隔清單或重複欄位，且每個欄位只能儲存一個值。
