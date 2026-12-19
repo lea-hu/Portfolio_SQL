@@ -1,0 +1,15 @@
+1. In a relational database, what is the primary purpose of a foreign key constraint?
+A. To guarantee that every row in the table is unique
+B. To sort query results in ascending order by default
+C. To automatically encrypt sensitive column values
+D. To enforce referential integrity between two tables
+Ans: D. A foreign key ensures that values in the child table correspond to existing values in the referenced parent table's primary or unique key
+Note. foreign key constraint (外鍵約束)：數據庫中一種用於確保數據表之間引用完整性的約束條件，通常用於關聯兩個表中的數據。
+
+2. Which normal form is satisfied when a table is in Second Normal Form (2NF) and contains no transitive dependencies?
+A. Second Normal Form (2NF)
+B. Third Normal Form (3NF)
+C. First Normal Form (1NF)
+D. Boyce-Codd Normal Form (BCNF)
+
+
