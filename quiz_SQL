@@ -15,6 +15,21 @@ Ans: B/ 3NF requires 2NF plus the elimination of transitive dependencies, meanin
 Note.
 - 資料庫正規化（Normalization）：將龐大且雜亂的資料表拆解乾淨，減少重複資料，並避免新增、修改、刪除時的異常（Anomaly）。1NF、2NF、3NF是由淺入深的階層，後一層必須先符合前一層，遵守哪一條規則就屬於哪一種形式。
 - First Normal Form（第一正規化）：目的為去除重複性。每一格只能放一個不可再分的單一值（Atomic Value），不能塞陣列、逗號分隔清單或重複欄位，且每個欄位只能儲存一個值。
-- Second Normal Form（第二正規化）：去除部分功能相依的問題。
+- Second Normal Form（第二正規化）：去除部分功能相依的問題。符合1NF，且非主鍵欄位必須完全依賴整個主鍵，不能只依賴複合主見的一部分。如果主鍵只有單一欄位，通常不會有部分相依問題。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 Refs:
 https://ithelp.ithome.com.tw/articles/10362650
