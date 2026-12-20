@@ -17,11 +17,19 @@ Note.
 - First Normal Form（第一正規化）：目的為去除重複性。每一格只能放一個不可再分的單一值（Atomic Value），不能塞陣列、逗號分隔清單或重複欄位，且每個欄位只能儲存一個值。
 - Second Normal Form（第二正規化）：去除部分功能相依的問題。符合1NF，且非主鍵欄位必須完全依賴整個主鍵，不能只依賴複合主鍵的一部分。如果主鍵只有單一欄位，通常不會有部分相依問題。
 - Third Normal Form（第三正規化）：符合2NF，且非主鍵欄位之間不能互相依賴（A→B→C的關聯需去除），每個非主鍵欄位都必須直接依賴主鍵。大多數情況下，3NF已經能夠解決大部分問題。
-- 
+- Boyce-Codd Normal Form（BC正規化）：去除因功能相依產生的異常。若資料表的主鍵由多個欄位組成，則需要再執行BCNF。資料表中的非主鍵屬性都必須完全依賴於超鍵（super key）。
+- BCNF is a stricter version of 3NF where every determinant must be a candidate key.
 Summary（stage - Problems - Solutions）
 - 1NF：一格多值、重複群組 → 拉平成多列、補主鍵
 - 2NF：複合主鍵的部分相依 → 把只依賴部分主鍵的欄位拆表
 - 3NF：非主鍵之間的遞移相依 → 拆出獨立實體表，用外鍵關聯
+Refs: 
+https://ithelp.ithome.com.tw/articles/10362650
+https://ithelp.ithome.com.tw/articles/10306910
+https://ithelp.ithome.com.tw/articles/10333714
+https://www.explainthis.io/zh-hant/swe/database-normalization
+
+3. 
 
 
 
