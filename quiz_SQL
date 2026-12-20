@@ -38,10 +38,10 @@ D. DECIMAL(10, 2)
 Ans: D. DECIMAL stores exact numeric values, making it the standard choice for currency and financial data.
 Note.
 - In SQL, FLOAT, DOUBLE, DECIMAL, and VARCHAR determine how data is stored, calculated, and compared in a database.
-- FLOAT (Approximate Number): stores single-precision binary floating-point numbers (4 bytes, ~7 digits); best for scientific measurements or sensors
-- DOUBLE (Approximate Number): stores double-precision binary floating-point numbers (8 bytes, ~15-17 digits); 
+- FLOAT (Approximate Number): stores single-precision binary floating-point numbers (4 bytes, ~7 digits); best for scientific measurements or sensors; causes tiny rounding errors
+- DOUBLE (Approximate Number): stores double-precision binary floating-point numbers (8 bytes, ~15-17 digits); offers a much wider range and higher precision than FLOAT; still suffers from minor binary rounding inaccuracies
+- DECIMAL (Exact Number): stores exact fixed-point numbers using DECIMAL(p,s); p is the total number of digits (precision), s is the number of digits after the decimal point (scale)
 - VARCHAR: storing numbers as strings prevents proper numeric sorting.
-- 
 
 
 
