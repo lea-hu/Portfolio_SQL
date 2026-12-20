@@ -110,7 +110,22 @@ A. 5, 5, 3
 B. 5, 3, 3
 C. 3, 3, 2
 D. 5, 3, 2
-Ans: 
+Ans: D. COUNT(*) counts all 5 rows, COUNT(email) counts the 3 non-NULL emails, and COUNT(DISTINCT email) counts the 2 unique non-NULL emails
+
+12. Which query finds the departments where the average salary exceeds 80,000?
+A. SELECT dept_id, salary FROM employees GROUP BY dept_id HAVING SUM(salary) > 80000;
+B. SELECT dept_id, AVG(salary) FROM employees HAVING salary > 80000 GROUP BY dept_id;
+C. SELECT dept_id, AVG(salary) FROM employees WHERE AVG(salary) > 80000 GROUP BY dept_id;
+D. SELECT dept_id, AVG(salary) FROM employees GROUP BY dept_id HAVING AVG(salary) > 80000;
+Ans: D. GROUP BY dept_id groups rows per department, and HAVING AVG(salary) > 8000 filters those aggregated groups
+
+13. When using a Common Table Expression (CTE) in MySQL 8.0+, which keyword introduces the CTE definition?
+A. DECLARE
+B. TEMP
+C. DEFINE
+D. WITH
+Ans. D. CTEs begin with the WITH clause (or WITH RECURSIVE for recursive CTEs) before the main SELECT, INSERT, UPDATE, or DELETE statement
+
 
 
 
