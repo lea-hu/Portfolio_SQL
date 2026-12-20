@@ -40,8 +40,10 @@ Note.
 - In SQL, FLOAT, DOUBLE, DECIMAL, and VARCHAR determine how data is stored, calculated, and compared in a database.
 - FLOAT (Approximate Number): stores single-precision binary floating-point numbers (4 bytes, ~7 digits); best for scientific measurements or sensors; causes tiny rounding errors
 - DOUBLE (Approximate Number): stores double-precision binary floating-point numbers (8 bytes, ~15-17 digits); offers a much wider range and higher precision than FLOAT; still suffers from minor binary rounding inaccuracies
-- DECIMAL (Exact Number): stores exact fixed-point numbers using DECIMAL(p,s); p is the total number of digits (precision), s is the number of digits after the decimal point (scale)
-- VARCHAR: storing numbers as strings prevents proper numeric sorting.
+- DECIMAL (Exact Number): stores exact fixed-point numbers using DECIMAL(p,s); p is the total number of digits (precision), s is the number of digits after the decimal point (scale); best for money, financial balances and accounting
+- VARCHAR (Variable-Length Text): storing numbers as strings prevents proper numeric sorting; can't perform mathematical operations on them without casting, and sorting happens alphabetically rather than numerically
+Summary (Data Type - Category - Storage Size - Precision/Accuracy - Best Use Cases)
+- 
 
 
 
