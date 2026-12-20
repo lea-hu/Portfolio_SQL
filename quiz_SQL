@@ -75,9 +75,42 @@ C. SELECT * FROM products ORDER BY price DESC LIMIT 10 OFFSET 10;
 D. SELECT * FROM products ORDER BY price ASC LIMIT 10, 10;
 Ans: C. OFFSET 10 skips the first 10 rows (1-10), and LIMIT 10 returns the next 10 rows (11-20)
 
-7. 
+7. You want to list all customers from the customers table and any orders they have placed from the orders table, including customers who have never placed an order. Which join should you use?
+A. LEFT JOIN (from customers to orders)
+B. CROSS JOIN
+C. INNER JOIN
+D. RIGHT JOIN (from customers to orders)
+Ans: A. LEFT JOIN keeps every row from the left table (customers) and fills unmatched columns from orders with NULL
 
+8. What happens when you perform a LEFT JOIN between employees e and departments d and add WHERE d.status = 'active'?
+A. MySQL raises a syntax error because WHERE cannot reference the right table of a LEFT JOIN
+B. The query effectively becomes an INNER JOIN, discarding unmatched rows from employees
+C. Only employees whose department status is NULL are returned
+D. Employees without a department are still returned with NULL for department columns
+Ans: B. Filtering a nullable column from the right table in the WHERE clause removes all rows where the join produced NULL; move that condition to the ON clause to preserve unmatched rows
+Note.
+- Because d.status = 'active' evaluates to UNKNOWN when d.status is NULL, those rows are filtered out
 
+9. An employees table has columns (emp_id, emp_name, manager_id). How do you pair each employee with their manager's name?
+A. Use UNION ALL on emp_id and manager_id
+B. Use a CROSS JOIN with no join condition
+C. Use GROUP BY manager_id with COUNT(emp_name)
+D. Use a self-join matching e.manager_id = m.emp_id
+Ans: D. Joining the table to itself with two aliases (e for employee, m for manager) links each employee's manager_id to their manager's emp_id
+
+10. What is the primary difference between WHERE and HAVING in a SELECT query?
+A. WHERE filters rows before grouping, whereas HAVING filters groups after aggregation
+B. WHERE works only on text columns, whereas HAVING works only on numeric columns
+C. HAVING is faster than WHERE because it uses indexes first
+D. HAVING can only be used with ORDER BY, while WHERE can be used alone
+Ans: A. SQL executes WHERE before GROUP BY, so HAVING is required to filter on aggregate results like COUNT(*) or SUM(sales)
+
+11. Given a table users with 5 rows where the email column has values ('a@x.com', 'b@x.com', NULL, 'a@x.com', NULL), what do COUNT(*), COUNT(email), and COUNT(DISTINCT email) return respectively?
+A. 5, 5, 3
+B. 5, 3, 3
+C. 3, 3, 2
+D. 5, 3, 2
+Ans: 
 
 
 
