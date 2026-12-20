@@ -43,7 +43,23 @@ Note.
 - DECIMAL (Exact Number): stores exact fixed-point numbers using DECIMAL(p,s); p is the total number of digits (precision), s is the number of digits after the decimal point (scale); best for money, financial balances and accounting
 - VARCHAR (Variable-Length Text): storing numbers as strings prevents proper numeric sorting; can't perform mathematical operations on them without casting, and sorting happens alphabetically rather than numerically
 Summary (Data Type - Category - Storage Size - Precision/Accuracy - Best Use Cases)
-- 
+- FLOAT: Approximate Numeric - 4 bytes - ~ 7 decimal digits (rounding occurs) - scientific data, coordinates, sensor readings
+- DOUBLE: Approximate Numeric - 8 bytes - ~ 15 decimal digits (rounding occurs) - complex math, engineering, large-scale metrics
+- DECIMAL(p,s): Exact Numeric - Variable (5-17 bytes) - exact up to 38 digits (no rounding errors) - currency, prices, salaries, tax rates
+- VARCHAR(n): Character String - Variable (length + 1-2 bytes) - exact text characters (no math) - names, emails, phone numbers, postal codes
+
+4. What is the key storage difference between CHAR(10) and VARCHAR(10) in MySQL?
+A. CHAR(10) supports Unicode characters, while VARCHAR(10) supports only ASCII
+B. CHAR(10) stores only numeric characters, while VARCHAR(10) stores letters
+C. VARCHAR(10) cannot be indexed, while CHAR(10) can
+D. CHAR(10) pads values to a fixed length of 10, while VARCHAR(10) stores variable lengths plus a length prefix
+Ans: D. CHAR always reserves the full specified character length, whereas VARCHAR uses only the space needed for the actual string plus 1 or 2 bytes for length
+Note.
+- CHAR(n): always reserves the exact amount of space specified by n, regardless of how short the string is
+- VARCHAR(n): only uses the storage space needed for the actual characters entered, up to the maximum limit n
+
+
+
 
 
 
