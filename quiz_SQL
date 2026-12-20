@@ -57,10 +57,25 @@ Ans: D. CHAR always reserves the full specified character length, whereas VARCHA
 Note.
 - CHAR(n): always reserves the exact amount of space specified by n, regardless of how short the string is
 - VARCHAR(n): only uses the storage space needed for the actual characters entered, up to the maximum limit n
+- use CHAR for consistent lengths, and use VARCHAR for varying lengths
 
+5. In MySQL, why does the condition WHERE manager_id != 5 fail to return rows where manager_id is NULL?
+A. NULL values are ignored only by the != operator, not by <>
+B. NULL rows can only be retrieved using a HAVING clause
+C. MySQL treats NULL as equal to 0 for integer columns
+D. Comparisons with NULL evaluate to UNKNOWN rather than TRUE or FALSE
+Ans: D. In SQL three-valued logic, NULL represents an unknown value, so WHERE filters out rows where the expression evaluates to UNKNOWN; use IS NOT NULL instead
+Note.
+- NULL is distinct from 0 and empty strings in SQL
 
+6. Which query correctly retrieves rows 11 through 20 from a products table ordered from most expensive to least expensive?
+A. SELECT * FROM products ORDER BY price DESC LIMIT 10 OFFSET 11;
+B. SELECT * FROM products ORDER BY price DESC LIMIT 11, 20;
+C. SELECT * FROM products ORDER BY price DESC LIMIT 10 OFFSET 10;
+D. SELECT * FROM products ORDER BY price ASC LIMIT 10, 10;
+Ans: C. OFFSET 10 skips the first 10 rows (1-10), and LIMIT 10 returns the next 10 rows (11-20)
 
-
+7. 
 
 
 
