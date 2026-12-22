@@ -126,7 +126,38 @@ C. DEFINE
 D. WITH
 Ans. D. CTEs begin with the WITH clause (or WITH RECURSIVE for recursive CTEs) before the main SELECT, INSERT, UPDATE, or DELETE statement
 
+14. What happens if you use WHERE id NOT IN (SELECT manager_id FROM employees) when the subquery returns at least one NULL value?
+A. MySQL raises a runtime error
+B. The query returns all rows except those whose id is NULL
+C. The query returns zero rows
+D. MySQL automatically drops NULL values from the subquery
+Ans. C. Because id != NULL evaluates to UNKNOWN, the entire AND-chained NOT IN condition can never evaluate to TRUE, returning an empty result set; use NOT EXISTS or filter out NULLs inside the subquery
 
+15. What distinguishes a correlated subquery from a non-correlated subquery?
+A. A correlated subquery is only allowed inside the FROM clause
+B. A correlated subquery can only return a single scalar value
+C. A correlated subquery references a column from the outer query and is conceptually evaluated for each outer row
+D. A non-correlated subquery cannot use aggregate functions
+Ans: C. Unlike a standalone subquery that runs once independently, a correlated subquery depends on values from the current row of the outer query
+
+16. You want to remove all rows from a large temp_logs table as quickly as possible and reset its AUTO_INCREMENT counter, without needing to roll back the operation inside a transaction. Which statement is best?
+A. REMOVE * FROM temp_logs;
+B. DELETE FROM temp_logs;
+C. DROP TABLE temp_logs;
+D. TRUNCATE TABLE temp_logs;
+Ans: D. TRUNCATE TABLE is a DDL operation that deallocates data pages quickly and resets the AUTO_INCREMENT counter
+Note.
+- DELETE (Remove Specific Rows)
+-- when you want to remove specific records while keeping the table structure and remaining data intact
+-- remove data row-by-row; can be undone using ROLLBACK if executed inside a transaction block（交易區塊，全部打包執行）
+- DROP TABLE (Delete the Entire Table)
+-- when you no longer need the table at all
+-- requires restoring from a backup unless your DBMS (like SQL Server or PostgreSQL) supports transactional DDL
+- TRUNCATE TABLE (Empty All Rows Quickly)
+-- when you want to wipe all data from a table instantly while keeping its columns, constraints, and indexes for future use
+-- deallocate the data pages storing the table's rows rather than scanning row-by-row, making it much faster for large tables
+-- does not fire DELETE triggers
+-- can not be rolled back in most database systems
 
 
 
