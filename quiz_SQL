@@ -259,7 +259,37 @@ D. A base table and a stored procedure combined with INNER JOIN
 Ans. C. A recursive CTE starts with a non-recursive anchor query and combines it via UNION ALL (or UNION) with a recursive member that references the CTE itself, and terminates when no new rows are produced.
 - Recursive CTEs: a SQL temporary result set that references itself so a query can step through hierarchical, tree-shaped, or sequential data without knowing the depth in advance.
 
-17. 
+17. Which statement correctly contrasts TRUNCATE TABLE and DELETE FROM table in MySQL?
+A. TRUNCATE is a DDL operation that removes all rows quickly and resets AUTO_INCREMENT, while DELETE is DML and can filter rows with WHERE
+B. DELETE removes the table schema permanently, while TRUNCATE only empties the rows
+C. TRUNCATE fires row-level ON DELETE triggers, while DELETE does not
+D. TRUNCATE can be rolled back inside a standard InnoDB transaction, while DELETE cannot
+Ans. A. TRUNCATE is a DDL operation that removes all rows quickly and resets AUTO_INCREMENT, while DELETE is DML and can filter rows with WHERE.
+
+18. What does ON DUPLICATE KEY UPDATE do in a MySQL INSERT statement?
+A. It silently ignores the duplicate row and leaves the existing row unchanged
+B. If the inserted row would cause a duplicate value in a UNIQUE index or PRIMARY KEY, it updates the existing row instead
+C. It deletes all duplicate rows across the entire table before inserting
+D. It temporarily disables the PRIMARY KEY constraint to allow duplicate entries
+Ans. B. This is MySQL's upsert syntax, preventing duplicate key errors by updating specified columns when a conflict occurs.
+
+19. Suppose a table has a composite B-tree index on (last_name, first_name, age). According to MySQL's leftmost prefix rule, which WHERE clause can efficiently use this index?
+A. WHERE UPPER(last_name) = 'SMITH'
+B. WHERE last_name = 'Smith' AND first_name = 'John'
+C. WHERE first_name = 'John' AND age = 30
+D. WHERE age = 30
+Ans. B. The query filters on a contiguous leftmost prefix of the index (last_name, then first_name), allowing MySQL to seek directly into the B-tree
+Note.
+- B-tree index (Balanced Tree): the default self-balancing data structure used to organize indexes. It keeps column values sorted so the database engine can locate rows quickly without scanning the entire table.
+- leftmost prefix rule: a database can only use a multi-column (composite) index efficiently if your query filters on the columns starting from the leftmost column in the exact order they were defined, without skipping any columns.
+- C: Skipping the leading column (last_name) prevents MySQL from using the composite index for a standard B-tree range or equality lookup.
+
+20. When inspecting the output of EXPLAIN for a query in MySQL, which type value generally indicates the worst performance (a full table scan)?
+A. range
+B. const
+C. ALL
+D. ref
+Ans. C. type = ALL means MySQL is scanning every rows of the table from start to finish without using an index.
 
 
 
@@ -268,11 +298,3 @@ Ans. C. A recursive CTE starts with a non-recursive anchor query and combines it
 
 
 
-
-
-
-
-
-
-Refs:
-https://ithelp.ithome.com.tw/articles/10362650
