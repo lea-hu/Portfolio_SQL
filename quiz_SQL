@@ -116,12 +116,28 @@ C. RIGHT JOIN (with customers on the left)
 D. INNER JOIN
 Ans. B. LEFT JOIN preserves every row from the left table (customers) and fills order columns with NULL when no match exists.
 
-9. An employees table has columns (emp_id, emp_name, manager_id). How do you pair each employee with their manager's name?
+8.c. What happens if you place a filter on the right-side table of a LEFT JOIN (e.g., WHERE o.status = 'completed') inside the WHERE clause instead of the ON clause?
+A. It effectively converts the LEFT JOIN into an INNER JOIN by filtering out rows where the right table is NULL
+B. MySQL raises a syntax error because right-table columns cannot appear in WHERE
+C. It improves query performance while preserving all unmatched rows from the left table
+D. It returns only the unmatched rows from the left table
+Ans. A. The WHERE clause runs after the join; unmatched rows have NULL for o.status, which fails = 'completed' and gets discarded.
+
+9.a. An employees table has columns (emp_id, emp_name, manager_id). How do you pair each employee with their manager's name?
 A. Use UNION ALL on emp_id and manager_id
 B. Use a CROSS JOIN with no join condition
 C. Use GROUP BY manager_id with COUNT(emp_name)
 D. Use a self-join matching e.manager_id = m.emp_id
 Ans: D. Joining the table to itself with two aliases (e for employee, m for manager) links each employee's manager_id to their manager's emp_id
+
+9.b. How do you emulate a FULL OUTER JOIN in MySQL, which does not natively support the FULL OUTER JOIN keyword?
+A. Combine a LEFT JOIN and a RIGHT JOIN using UNION
+B. Combine a LEFT JOIN and a RIGHT JOIN using UNION ALL
+C. Use a CROSS JOIN with an ON clause
+D. Chain two INNER JOINs together on the same tables
+Ans. A. UNION deduplicates the overlapping matched rows from both the LEFT JOIN and RIGHT JOIN, yielding all rows from both tables.
+Note.
+- INNER JOINs only return matching rows and cannot retrieve unmatched rows from either side.
 
 10. What is the primary difference between WHERE and HAVING in a SELECT query?
 A. WHERE filters rows before grouping, whereas HAVING filters groups after aggregation
@@ -130,19 +146,35 @@ C. HAVING is faster than WHERE because it uses indexes first
 D. HAVING can only be used with ORDER BY, while WHERE can be used alone
 Ans: A. SQL executes WHERE before GROUP BY, so HAVING is required to filter on aggregate results like COUNT(*) or SUM(sales)
 
-11. Given a table users with 5 rows where the email column has values ('a@x.com', 'b@x.com', NULL, 'a@x.com', NULL), what do COUNT(*), COUNT(email), and COUNT(DISTINCT email) return respectively?
+11.a. Given a table users with 5 rows where the email column has values ('a@x.com', 'b@x.com', NULL, 'a@x.com', NULL), what do COUNT(*), COUNT(email), and COUNT(DISTINCT email) return respectively?
 A. 5, 5, 3
 B. 5, 3, 3
 C. 3, 3, 2
 D. 5, 3, 2
 Ans: D. COUNT(*) counts all 5 rows, COUNT(email) counts the 3 non-NULL emails, and COUNT(DISTINCT email) counts the 2 unique non-NULL emails
 
-12. Which query finds the departments where the average salary exceeds 80,000?
+11.b. What is the difference between COUNT(*) and COUNT(column_name) in MySQL?
+A. They always return the same result in every situation
+B. COUNT(*) counts all rows including NULLs, while COUNT(column_name) counts only non-NULL values in that column(Your answer)
+C. COUNT(*) only works on indexed tables, while COUNT(column_name) works on all tables
+D. COUNT(column_name) counts distinct values, while COUNT(*) counts duplicates
+Ans. B. COUNT(*) tallies every row in the result set, whereas COUNT(expr) ignores rows where expr evaluates to NULL.
+
+12.a. Which query finds the departments where the average salary exceeds 80,000?
 A. SELECT dept_id, salary FROM employees GROUP BY dept_id HAVING SUM(salary) > 80000;
 B. SELECT dept_id, AVG(salary) FROM employees HAVING salary > 80000 GROUP BY dept_id;
 C. SELECT dept_id, AVG(salary) FROM employees WHERE AVG(salary) > 80000 GROUP BY dept_id;
 D. SELECT dept_id, AVG(salary) FROM employees GROUP BY dept_id HAVING AVG(salary) > 80000;
 Ans: D. GROUP BY dept_id groups rows per department, and HAVING AVG(salary) > 8000 filters those aggregated groups
+
+12.b. Which query finds departments that have more than 5 employees earning over $50,000?
+A. SELECT dept_id FROM employees WHERE salary > 50000 GROUP BY dept_id HAVING COUNT(*) > 5;
+B. SELECT dept_id FROM employees GROUP BY dept_id HAVING salary > 50000 AND COUNT(*) > 5;
+C. SELECT dept_id FROM employees WHERE salary > 50000 HAVING COUNT(*) > 5 ORDER BY dept_id;
+D. SELECT dept_id FROM employees WHERE COUNT(*) > 5 AND salary > 50000 GROUP BY dept_id;
+Ans. A. WHERE filters individual rows before grouping (salary > 50000), and HAVING filters the resulting groups based on the aggregate COUNT(*) > 5.
+Note.
+- B: salary is neither grouped nor aggregated, so referencing it in HAVING violates strict SQL mode and fails to filter individual employees before counting.
 
 13. When using a Common Table Expression (CTE) in MySQL 8.0+, which keyword introduces the CTE definition?
 A. DECLARE
