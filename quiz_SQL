@@ -176,12 +176,36 @@ Ans. A. WHERE filters individual rows before grouping (salary > 50000), and HAVI
 Note.
 - B: salary is neither grouped nor aggregated, so referencing it in HAVING violates strict SQL mode and fails to filter individual employees before counting.
 
-13. When using a Common Table Expression (CTE) in MySQL 8.0+, which keyword introduces the CTE definition?
+12.c. In a SELECT statement containing WHERE, GROUP BY, HAVING, and ORDER BY, what is the logical order of execution?
+A. FROM -> WHERE -> GROUP BY -> HAVING -> SELECT -> ORDER BY
+B. FROM -> GROUP BY -> HAVING -> WHERE -> SELECT -> ORDER BY
+C. SELECT -> FROM -> WHERE -> GROUP BY -> HAVING -> ORDER BY
+D. FROM -> WHERE -> SELECT -> GROUP BY -> HAVING -> ORDER BY
+Ans. A. SQL logically reads tables (FROM), filters rows (WHERE), groups them (GROUP BY), filters groups (HAVING), computes outputs (SELECT), and finally sorts (ORDER BY).
+Note.
+- Although SELECT is written first, it cannot execute before FROM, WHERE, GROUP BY, and HAVING have determined the rows and groups.
+- It refers to execution order rather than the written order
+
+13.a. When using a Common Table Expression (CTE) in MySQL 8.0+, which keyword introduces the CTE definition?
 A. DECLARE
 B. TEMP
 C. DEFINE
 D. WITH
 Ans. D. CTEs begin with the WITH clause (or WITH RECURSIVE for recursive CTEs) before the main SELECT, INSERT, UPDATE, or DELETE statement
+
+13.b. What is a major advantage of using a Common Table Expression (WITH clause) over a deeply nested subquery?
+A. It allows DELETE and UPDATE statements to bypass foreign key constraints
+B. It automatically creates B-tree indexes on all output columns
+C. It permanently saves the result set to disk like a physical table
+D. It improves readability and can be referenced multiple times within the same query
+Ans. D. CTEs break complex logic into named, top-down building blocks and can be reused across multiple parts of the outer query (as well as support recursion).
+
+13.b. What is a major advantage of using a Common Table Expression (WITH clause) over a deeply nested subquery?
+A. It allows DELETE and UPDATE statements to bypass foreign key constraints
+B. It automatically creates B-tree indexes on all output columns
+C. It permanently saves the result set to disk like a physical table
+D. It improves readability and can be referenced multiple times within the same query
+Ans.
 
 14. What happens if you use WHERE id NOT IN (SELECT manager_id FROM employees) when the subquery returns at least one NULL value?
 A. MySQL raises a runtime error
@@ -190,7 +214,7 @@ C. The query returns zero rows
 D. MySQL automatically drops NULL values from the subquery
 Ans. C. Because id != NULL evaluates to UNKNOWN, the entire AND-chained NOT IN condition can never evaluate to TRUE, returning an empty result set; use NOT EXISTS or filter out NULLs inside the subquery
 
-15. What distinguishes a correlated subquery from a non-correlated subquery?
+15.a. What distinguishes a correlated subquery from a non-correlated subquery?
 A. A correlated subquery is only allowed inside the FROM clause
 B. A correlated subquery can only return a single scalar value
 C. A correlated subquery references a column from the outer query and is conceptually evaluated for each outer row
@@ -200,7 +224,14 @@ Note.
 - A correlated subquery (synchronized subquery) is a SQL subquery that references one or more columns from the outer query.
 - scalar value (純量值、標量值)
 
-16. You want to remove all rows from a large temp_logs table as quickly as possible and reset its AUTO_INCREMENT counter, without needing to roll back the operation inside a transaction. Which statement is best?
+15.b. Why does a query using NOT IN (subquery) unexpectedly return zero rows if the subquery contains even a single NULL value?
+A. Because MySQL converts NOT IN into a CROSS JOIN when a NULL is detected
+B. Because NOT IN only supports numeric literals and cannot handle NULL strings
+C. Because NULL values automatically trigger a runtime abort in subqueries
+D. Because x NOT IN (a, NULL) evaluates to x != a AND x != NULL, which is always FALSE or UNKNOWN
+Ans. D. Any comparison with NULL produces UNKNOWN, so the AND chain can never evaluate to TRUE. Using NOT EXISTS avoids this pitfall.
+
+16.a. You want to remove all rows from a large temp_logs table as quickly as possible and reset its AUTO_INCREMENT counter, without needing to roll back the operation inside a transaction. Which statement is best?
 A. REMOVE * FROM temp_logs;
 B. DELETE FROM temp_logs;
 C. DROP TABLE temp_logs;
@@ -219,6 +250,14 @@ Note.
 -- does not fire DELETE triggers
 -- can not be rolled back in most database systems
 - AUTO_INCREMENT counter (自動遞增計數器)：資料庫用來追蹤並分配下一筆新增資料自動編號的內部機制。
+
+16.b. When querying hierarchical data (like an employee-manager org chart) using a Recursive CTE in MySQL, which two parts must the CTE contain?
+A. A trigger and a cursor loop
+B. Two temporary tables linked by a LEFT JOIN
+C. An anchor member and a recursive member combined with UNION ALL (or UNION)
+D. A base table and a stored procedure combined with INNER JOIN
+Ans. C. A recursive CTE starts with a non-recursive anchor query and combines it via UNION ALL (or UNION) with a recursive member that references the CTE itself, and terminates when no new rows are produced.
+- Recursive CTEs: a SQL temporary result set that references itself so a query can step through hierarchical, tree-shaped, or sequential data without knowing the depth in advance.
 
 17. 
 
