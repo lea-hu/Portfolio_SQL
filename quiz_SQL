@@ -63,7 +63,7 @@ Note.
 - VARCHAR(n): only uses the storage space needed for the actual characters entered, up to the maximum limit n
 - use CHAR for consistent lengths, and use VARCHAR for varying lengths
 
-5. In MySQL, why does the condition WHERE manager_id != 5 fail to return rows where manager_id is NULL?
+5.a. In MySQL, why does the condition WHERE manager_id != 5 fail to return rows where manager_id is NULL?
 A. NULL values are ignored only by the != operator, not by <>
 B. NULL rows can only be retrieved using a HAVING clause
 C. MySQL treats NULL as equal to 0 for integer columns
@@ -72,6 +72,13 @@ Ans: D. In SQL three-valued logic, NULL represents an unknown value, so WHERE fi
 Note.
 - NULL is distinct from 0 and empty strings in SQL
 
+5.b. Which query correctly retrieves all employees whose manager_id is missing (unknown)?
+A. SELECT * FROM employees WHERE manager_id == 'NULL';
+B. SELECT * FROM employees WHERE manager_id IS NULL;
+C. SELECT * FROM employees WHERE manager_id IN (NULL);
+D. SELECT * FROM employees WHERE manager_id = NULL;
+Ans: B. The IS NULL operator is the standard SQL way to test for NULL values.
+
 6. Which query correctly retrieves rows 11 through 20 from a products table ordered from most expensive to least expensive?
 A. SELECT * FROM products ORDER BY price DESC LIMIT 10 OFFSET 11;
 B. SELECT * FROM products ORDER BY price DESC LIMIT 11, 20;
@@ -79,12 +86,20 @@ C. SELECT * FROM products ORDER BY price DESC LIMIT 10 OFFSET 10;
 D. SELECT * FROM products ORDER BY price ASC LIMIT 10, 10;
 Ans: C. OFFSET 10 skips the first 10 rows (1-10), and LIMIT 10 returns the next 10 rows (11-20)
 
-7. You want to list all customers from the customers table and any orders they have placed from the orders table, including customers who have never placed an order. Which join should you use?
+7.a. You want to list all customers from the customers table and any orders they have placed from the orders table, including customers who have never placed an order. Which join should you use?
 A. LEFT JOIN (from customers to orders)
 B. CROSS JOIN
 C. INNER JOIN
 D. RIGHT JOIN (from customers to orders)
 Ans: A. LEFT JOIN keeps every row from the left table (customers) and fills unmatched columns from orders with NULL
+
+7.b. What does the pattern WHERE email LIKE 'a_%@%' match in MySQL?
+A. Emails containing a literal underscore right after 'a'
+B. Emails starting with 'a' and ending with '@'
+C. Emails starting with 'a' followed by zero or more characters before '@'
+D. Emails starting with 'a' followed by at least one character before '@'
+Ans. D. _ matches exactly one character and % matches zero or more characters, so a_%@% requires 'a', at least one additional character, an '@', and anything after.
+
 
 8. What happens when you perform a LEFT JOIN between employees e and departments d and add WHERE d.status = 'active'?
 A. MySQL raises a syntax error because WHERE cannot reference the right table of a LEFT JOIN
@@ -145,6 +160,7 @@ D. A non-correlated subquery cannot use aggregate functions
 Ans: C. Unlike a standalone subquery that runs once independently, a correlated subquery depends on values from the current row of the outer query
 Note.
 - A correlated subquery (synchronized subquery) is a SQL subquery that references one or more columns from the outer query.
+- scalar value (純量值、標量值)
 
 16. You want to remove all rows from a large temp_logs table as quickly as possible and reset its AUTO_INCREMENT counter, without needing to roll back the operation inside a transaction. Which statement is best?
 A. REMOVE * FROM temp_logs;
@@ -154,7 +170,7 @@ D. TRUNCATE TABLE temp_logs;
 Ans: D. TRUNCATE TABLE is a DDL operation that deallocates data pages quickly and resets the AUTO_INCREMENT counter
 Note.
 - DELETE (Remove Specific Rows)
--- when you want to remove specific records while keeping the table structure and remaining data intact
+-- when you want to remove specific records while keeping the table structure and remaining data17. intact
 -- remove data row-by-row; can be undone using ROLLBACK if executed inside a transaction block（交易區塊，全部打包執行）
 - DROP TABLE (Delete the Entire Table)
 -- when you no longer need the table at all
@@ -164,6 +180,9 @@ Note.
 -- deallocate the data pages storing the table's rows rather than scanning row-by-row, making it much faster for large tables
 -- does not fire DELETE triggers
 -- can not be rolled back in most database systems
+- AUTO_INCREMENT counter (自動遞增計數器)：資料庫用來追蹤並分配下一筆新增資料自動編號的內部機制。
+
+17. 
 
 
 
