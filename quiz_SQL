@@ -100,8 +100,7 @@ C. Emails starting with 'a' followed by zero or more characters before '@'
 D. Emails starting with 'a' followed by at least one character before '@'
 Ans. D. _ matches exactly one character and % matches zero or more characters, so a_%@% requires 'a', at least one additional character, an '@', and anything after.
 
-
-8. What happens when you perform a LEFT JOIN between employees e and departments d and add WHERE d.status = 'active'?
+8.a. What happens when you perform a LEFT JOIN between employees e and departments d and add WHERE d.status = 'active'?
 A. MySQL raises a syntax error because WHERE cannot reference the right table of a LEFT JOIN
 B. The query effectively becomes an INNER JOIN, discarding unmatched rows from employees
 C. Only employees whose department status is NULL are returned
@@ -109,6 +108,13 @@ D. Employees without a department are still returned with NULL for department co
 Ans: B. Filtering a nullable column from the right table in the WHERE clause removes all rows where the join produced NULL; move that condition to the ON clause to preserve unmatched rows
 Note.
 - Because d.status = 'active' evaluates to UNKNOWN when d.status is NULL, those rows are filtered out
+
+8.b. You want to list all customers and their orders, including customers who have never placed an order. Which JOIN type should you use?
+A. CROSS JOIN
+B. LEFT JOIN (with customers on the left)
+C. RIGHT JOIN (with customers on the left)
+D. INNER JOIN
+Ans. B. LEFT JOIN preserves every row from the left table (customers) and fills order columns with NULL when no match exists.
 
 9. An employees table has columns (emp_id, emp_name, manager_id). How do you pair each employee with their manager's name?
 A. Use UNION ALL on emp_id and manager_id
