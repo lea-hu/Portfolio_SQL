@@ -143,6 +143,8 @@ B. A correlated subquery can only return a single scalar value
 C. A correlated subquery references a column from the outer query and is conceptually evaluated for each outer row
 D. A non-correlated subquery cannot use aggregate functions
 Ans: C. Unlike a standalone subquery that runs once independently, a correlated subquery depends on values from the current row of the outer query
+Note.
+- A correlated subquery (synchronized subquery) is a SQL subquery that references one or more columns from the outer query.
 
 16. You want to remove all rows from a large temp_logs table as quickly as possible and reset its AUTO_INCREMENT counter, without needing to roll back the operation inside a transaction. Which statement is best?
 A. REMOVE * FROM temp_logs;
